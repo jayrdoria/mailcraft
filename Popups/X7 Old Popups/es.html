@@ -1,0 +1,189 @@
+<x-base>
+  <style>
+    .btn-outline {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      box-sizing: border-box;
+      padding: 16px 0px;
+      border-radius: 8px;
+      border: 2px solid #ffffff;
+      background: transparent;
+      color: #ffffff;
+      text-align: center;
+      font-family: "Open Sans", sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      text-decoration: none;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-primary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      box-sizing: border-box;
+      padding: 16px 0px;
+      border-radius: 8px;
+      border: none;
+      background: linear-gradient(90deg, #ff3263 0.01%, #1800ff 100%);
+      color: #ffffff;
+      text-align: center;
+      font-family: "Open Sans", sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      text-decoration: none;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+    }
+
+    .btn-wrap {
+      display: flex;
+      flex-direction: row;
+      align-items: stretch;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .btn-col {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+    }
+
+    @media (max-width: 480px) {
+      .btn-wrap {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .btn-col {
+        width: 100%;
+      }
+    }
+  </style>
+
+  <x-message
+    width="auto"
+    box-shadow="0 0 0 2px #872a93"
+    margin="8px"
+    padding="32px 28px 28px 28px"
+    border-radius="16px"
+    background="rgba(10, 10, 20, 0.88)"
+    font-family="'Open Sans', sans-serif"
+    :line-height="1.5"
+    color="#ffffff"
+    display-type="modal"
+    display-modal-position="center"
+    display-modal-overlay-color="#000000BB"
+    :display-max-width="560"
+    :display-dismiss-outside-click="false"
+    name="Restricted Game Notice"
+  >
+    <!-- Row: Empty left | Logo center | Close right -->
+    <x-row :layout="[15, 70, 15]">
+      <x-column padding="0px" vertical-align="top"> </x-column>
+      <x-column padding="0px" vertical-align="middle">
+        <x-image
+          align="center"
+          width="200px"
+          margin="0px"
+          src="https://d7xz328ytuxde.cloudfront.net/x7c/settings/193px%20x%2048_fd3163d07b.webp"
+          font-family="'ABeeZee', sans-serif"
+        />
+      </x-column>
+      <x-column padding="0px" vertical-align="top">
+        <x-image
+          align="right"
+          behavior="dismiss"
+          width="28px"
+          margin="0px"
+          src="https://storage.googleapis.com/cio-in-app-templates/assets/close-padding.603304e2.png"
+          style="filter: brightness(0) invert(1)"
+        />
+      </x-column>
+    </x-row>
+
+    <!-- Gradient Divider -->
+    <x-html>
+      <div
+        style="
+          width: 100%;
+          height: 2px;
+          background: linear-gradient(
+            90deg,
+            transparent 0%,
+            #872a93 50%,
+            transparent 100%
+          );
+          margin: 12px 0 24px 0;
+        "
+      ></div>
+    </x-html>
+
+    <!-- Title -->
+    <x-heading-1
+      align="center"
+      text-align="center"
+      margin="0px 0px 20px 0px"
+      :font-size="26"
+      :line-height="1.3"
+      font-weight="700"
+      color="#ffffff"
+      >Aviso sobre juegos restringidos</x-heading-1
+    >
+
+    <!-- Paragraph 1 -->
+    <x-paragraph
+      align="center"
+      text-align="center"
+      margin="0px 0px 16px 0px"
+      :font-size="15"
+      :line-height="1.7"
+      color="#cccccc"
+      >Este juego no contribuye a los requisitos de apuesta de los bonos
+      activos. Si tienes bonos activos en tu cuenta, las apuestas realizadas en
+      este juego no se contabilizarán para cumplir sus requisitos de
+      apuesta.</x-paragraph
+    >
+
+    <!-- Paragraph 2 -->
+    <x-paragraph
+      align="center"
+      text-align="center"
+      margin="0px 0px 28px 0px"
+      :font-size="15"
+      :line-height="1.7"
+      color="#cccccc"
+      >Cualquier ganancia obtenida en este juego podrá ser anulada. Consulta los
+      Términos y condiciones.</x-paragraph
+    >
+
+    <!-- Buttons -->
+    <x-html>
+      <div class="btn-wrap">
+        <div class="btn-col">
+          <a href="https://x7casino.com/casino" class="btn-outline"
+            >Elige otro juego</a
+          >
+        </div>
+        <div class="btn-col">
+          <button
+            class="btn-primary"
+            onclick="
+              document.querySelector('img[src*=close]').parentElement.click()
+            "
+          >
+            Jugar de todos modos
+          </button>
+        </div>
+      </div>
+    </x-html>
+  </x-message>
+</x-base>
